@@ -7,7 +7,7 @@ export default function Provider({children}) {
   const location = useLocation();
 
   if (!userInfo) {
-    return <Navigate to='/login' state={{from : location.pathname}} />;
+    // return <Navigate to='/login' state={{from : location.pathname}} />;
   }
 
   return children;

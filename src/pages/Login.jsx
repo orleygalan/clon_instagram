@@ -1,91 +1,63 @@
 import { useState } from "react";
-import authGoogle from "../config/authGoogle";
-import correoAuth from "../config/correoAuth";
-import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
-import { useNavigate } from "react-router-dom";
+import { IniciarSesionEmailPass } from "../config/correoAuth";
+import { Link } from "react-router-dom";
 
-export default function Login() {
-  const [correo, setCorreo] = useState("");
+function Login() {
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mostarOjo, setMostrarOjo] = useState(false);
 
-  const handelForm = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("correo", correo);
-    console.log("password", password);
-
-    correoAuth(correo, password);
-  };
-
-  const navigate = useNavigate();
-
-  const handleGoogleLogin = () => {
-    authGoogle();
-    navigate('/busqueda')
+    IniciarSesionEmailPass(email, password);
+    console.log('se logeo');
+    
   };
 
   return (
-    <div className="min-h-screen w-screen bg-gray-100 flex items-center justify-center">
-      <div className="bg-white p-8 rounded-xl shadow-md w-full max-w-sm">
-        <h2 className="text-2xl font-bold text-center mb-6">Iniciar Sesión</h2>
+    <div className="min-h-screen w-screen flex items-center justify-center bg-white px-4">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 space-y-6"
+      >
+        <h2 className="text-2xl font-bold text-center text-gray-800">
+          Iniciar sesión
+        </h2>
 
-        <button
-          onClick={handleGoogleLogin}
-          className="w-full flex items-center justify-center gap-3 border border-gray-300 py-2 rounded-lg hover:bg-gray-100 transition mb-4"
-        >
-          <img
-            src="https://www.svgrepo.com/show/475656/google-color.svg"
-            alt="Google"
-            className="w-5 h-5"
-          />
-          Continuar con Google
-        </button>
-
-        <div className="flex items-center gap-2 mb-4">
-          <div className="flex-1 h-px bg-gray-300" />
-          <span className="text-sm text-gray-400">o</span>
-          <div className="flex-1 h-px bg-gray-300" />
-        </div>
-        <form onSubmit={handelForm} className="flex flex-col gap-4">
+        <div>
           <input
             type="email"
             placeholder="Correo electrónico"
-            value={correo}
-            onChange={(e) => setCorreo(e.target.value)}
-            className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
+            className="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
-          <div className="relative">
-            <input
-              type={mostarOjo ? 'text' : 'password'}
-              placeholder="Contraseña"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
-              required
-            />
-            <span onClick={() => setMostrarOjo(!mostarOjo)} className="absolute right-4 top-3">
-              {mostarOjo ? (
-                <AiFillEye size={20} />
-              ) : (
-                <AiFillEyeInvisible size={20} />
-              ) }
-            </span>
-          </div>
+        </div>
 
-          <button
-            type="submit"
-            className="bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition"
+        <div>
+          <input
+            type="password"
+            placeholder="Contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+        <button type="submit">Iniciar Sesion</button>
+
+        <p className="text-center text-sm text-gray-600">
+          ¿No tienes cuenta?
+          <Link
+            to="/register"
+            className="ml-2 text-indigo-600 font-semibold hover:underline"
           >
-            Entrar
-          </button>
-        </form>
-
-        <p className="text-center text-sm text-gray-500 mt-4">
-          ¿No tienes cuenta?{" "}
-          <span className="text-blue-500 cursor-pointer">Regístrate</span>
+            Regístrate
+          </Link>
         </p>
-      </div>
+      </form>
     </div>
   );
 }
+
+export default Login;

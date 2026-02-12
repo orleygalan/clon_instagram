@@ -4,7 +4,7 @@ import { MdOutlineMessage } from "react-icons/md";
 export default function Encabezado() {
   return (
     <div className="w-full h-15 ">
-      <header className="w-screen flex items-center justify-between px-4 py-2 border-b border-gray-200 bg-white fixed top-0 z-1">
+      <header className="w-screen flex items-center justify-between px-4 py-2 border-b border-gray-200 bg-white fixed top-0 z-4">
         <div className="flex items-center">
           <FiCamera className="text-2xl cursor-pointer" />
         </div>

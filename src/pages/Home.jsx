@@ -6,16 +6,33 @@ import { FiSend } from "react-icons/fi";
 export default function Home() {
   const [dataMortyn, setDataMortyn] = useState([]);
 
+  // useEffect(() => {
+  //   fetch("https://rickandmortyapi.com/api/character")
+  //     .then((res) => res.json())
+  //     .then((data) => {
+  //       setDataMortyn(data.results);
+  //     })
+  //     .catch((err) => {
+  //       console.error("Error", err);
+  //     });
+  // }, []);
+
   useEffect(() => {
-    fetch("https://rickandmortyapi.com/api/character")
-      .then((res) => res.json())
-      .then((data) => {
+    const rickandmorty = async () => {
+      try {
+        const res = await fetch("https://rickandmortyapi.com/api/character");
+
+        const data = await res.json();
         setDataMortyn(data.results);
-      })
-      .catch((err) => {
-        console.error("Error", err);
-      });
+        console.log(data);
+
+      } catch (error) {
+        console.error("Error :", error.message);
+      }
+    };
+    rickandmorty();
   }, []);
+
 
   console.log(dataMortyn);
 

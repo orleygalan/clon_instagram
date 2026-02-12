@@ -8,6 +8,7 @@ import Provider from "../components/Provider";
 import Profile from "../pages/Profile";
 import Admin from "../pages/Admin";
 import Login from "../pages/Login";
+import Register from "../pages/register";
 
 export default function AppRouter() {
   return (
@@ -29,6 +30,7 @@ export default function AppRouter() {
             }
           />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
         </Routes>
       </BrowserRouter>
     </>
